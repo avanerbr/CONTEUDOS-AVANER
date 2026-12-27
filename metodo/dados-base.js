@@ -4,20 +4,20 @@
 window.METODO = {
   campanha: {
     nome: 'Método AVANER',
-    live: '2026-11-17',
-    live_hora: '19h30',
-    fim_condicao: '2026-11-27',
-    inicio_reels: '2026-10-31',
-    fim_reels: '2026-11-29',
+    live: '2027-02-25',
+    live_hora: '20h',
+    fim_condicao: '2027-02-27',
+    inicio_reels: '2027-01-15',
+    fim_reels: '2027-02-27',
     build: '2026.10.14-metodo-3',
     rodape_conformidade: 'Contemplação por sorteio ou lance. Condições conforme regulamento do grupo.'
   },
 
   fases: {
-    1: { nome: 'Autoridade e curiosidade', periodo: '31/10 a 08/11', cta: 'Pergunta para comentar ou caixinha de perguntas. Sem convite.' },
-    2: { nome: 'Aquecimento e inscrições', periodo: '09/11 a 16/11', cta: 'Menção leve à apresentação de 17/11, depois de entregar o conteúdo.' },
-    3: { nome: 'Apresentação e conversão', periodo: '17/11 a 27/11', cta: 'Diagnóstico como opção, nunca como pressão.' },
-    4: { nome: 'Conteúdo permanente', periodo: 'a partir de 28/11', cta: 'Caixinha de perguntas e seguir o perfil.' }
+    1: { nome: 'Autoridade e curiosidade', periodo: '15/01 a 31/01', cta: 'Pergunta para comentar ou caixinha de perguntas. Sem convite.' },
+    2: { nome: 'Aquecimento e inscrições', periodo: '01/02 a 24/02', cta: 'Menção leve à apresentação de 25/02, depois de entregar o conteúdo.' },
+    3: { nome: 'Apresentação e conversão', periodo: '25/02 a 06/03', cta: 'Diagnóstico como opção, nunca como pressão.' },
+    4: { nome: 'Conteúdo permanente', periodo: 'a partir de 07/03', cta: 'Caixinha de perguntas e seguir o perfil.' }
   },
 
   formatos: {
@@ -36,8 +36,8 @@ window.METODO = {
   lotes: {
     L1: { nome: 'Lote 1', criterio: 'Atemporais e sem pendência de número ou caso', quando: 'Quando a central estiver no ar', extras: ['B03', 'B07'] },
     L2: { nome: 'Lote 2', criterio: 'Dependem de números oficiais e estratégias validadas', quando: 'Depois de liberar N1, N2 e E1', extras: ['B05', 'B09', 'B14'] },
-    L3: { nome: 'Lote 3', criterio: 'Convites, prova e aquecimento', quando: 'Semana de 09/11' },
-    L4: { nome: 'Lote 4', criterio: 'Cortes da live e perguntas recebidas', quando: '17 a 19/11' }
+    L3: { nome: 'Lote 3', criterio: 'Convites, prova e aquecimento', quando: 'Semana de 02/02' },
+    L4: { nome: 'Lote 4', criterio: 'Cortes da live e perguntas recebidas', quando: '25 a 27/02' }
   },
 
   /* Bloqueios e pendências.
@@ -77,15 +77,15 @@ window.METODO = {
       responsavel: 'Michael', alternativa: 'Dizer só “vale o que está no contrato” sem detalhar.' },
     { id: 'T1', severidade: 'bloqueio', assunto: 'Condição da turma fundadora aprovada',
       falta: 'Texto final da condição (prioridade de agenda em 72h, 4 revisões trimestrais de até 30 min, acesso ao Clube) e custo por contrato aprovado.',
-      responsavel: 'Michael', alternativa: 'Falar do prazo de 27/11 sem detalhar a condição.' },
+      responsavel: 'Michael', alternativa: 'Falar do prazo de 27/02 sem detalhar a condição.' },
     { id: 'V1', severidade: 'bloqueio', assunto: 'Gravação da live salva e cortes aprovados',
-      falta: 'Arquivo da live de 17/11 salvo, trechos escolhidos e aprovados por Michael.',
+      falta: 'Arquivo da live de 25/02 salvo, trechos escolhidos e aprovados por Michael.',
       responsavel: 'Guilherme', alternativa: '' },
     { id: 'D1', severidade: 'publicacao', assunto: 'Página da apresentação e inscrição funcionando',
-      falta: 'Landing page corrigida com a data 17/11 às 19h30, sem placeholder, com selo de crédito comprovado, botões funcionando e lead teste chegando ao CRM e ao grupo.',
+      falta: 'Landing page corrigida com a data 25/02 às 20h, sem placeholder, com selo de crédito comprovado, botões funcionando e lead teste chegando ao CRM e ao grupo.',
       responsavel: 'Guilherme', alternativa: '' },
     { id: 'D2', severidade: 'publicacao', assunto: 'Agenda e formulário do diagnóstico funcionando',
-      falta: 'Formulário de 6 perguntas, agenda com horários abertos de 18 a 27/11 e regra de encaminhamento entre diagnóstico completo e atendimento prioritário.',
+      falta: 'Formulário de 6 perguntas, agenda com horários abertos de 16 a 27/02 e regra de encaminhamento entre diagnóstico completo e atendimento prioritário.',
       responsavel: 'Michael e Jamille', alternativa: '' },
     { id: 'D3', severidade: 'publicacao', assunto: 'Página da aula permanente',
       falta: 'Página com a gravação editada da live, cadastro e convite para o diagnóstico no final.',
