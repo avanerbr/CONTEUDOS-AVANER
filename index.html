@@ -11,7 +11,7 @@
 <meta name="description" content="Estúdio AVA — central de conteúdo da Avaner: Reels, anúncios, calendário, produção e bloqueios">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="metodo/metodo.css?v=2026.12.27-estudio-2">
+<link rel="stylesheet" href="metodo/metodo.css?v=2026.12.27-estudio-5">
 </head>
 <body>
 
@@ -31,27 +31,23 @@
 </header>
 
 <nav class="tabs" id="tabs" role="tablist" aria-label="Seções">
-  <button role="tab" aria-selected="true" data-view="calendario">Calendário</button>
-  <button role="tab" aria-selected="false" data-view="hoje">Hoje</button>
+  <button role="tab" aria-selected="true" data-view="hoje">Central AVA</button>
+  <button role="tab" aria-selected="false" data-view="calendario">Calendário</button>
   <button role="tab" aria-selected="false" data-view="reels">Reels</button>
   <button role="tab" aria-selected="false" data-view="anuncios">Anúncios</button>
-  <button role="tab" aria-selected="false" data-view="lotes">Lotes</button>
   <button role="tab" aria-selected="false" data-view="pendencias">Pendências <span class="badge" id="pendBadge"></span></button>
   <button role="tab" aria-selected="false" data-view="resultados">Resultados</button>
-  <button role="tab" aria-selected="false" data-view="formatos">Formatos</button>
 </nav>
 
 <main>
   <div id="conn" class="conn local">Carregando…</div>
 
-  <section class="view active" id="view-calendario"></section>
-  <section class="view" id="view-hoje"></section>
+  <section class="view" id="view-calendario"></section>
+  <section class="view active" id="view-hoje"></section>
   <section class="view" id="view-reels"></section>
   <section class="view" id="view-anuncios"></section>
-  <section class="view" id="view-lotes"></section>
   <section class="view" id="view-pendencias"></section>
   <section class="view" id="view-resultados"></section>
-  <section class="view" id="view-formatos"></section>
 </main>
 
 <footer>
@@ -102,7 +98,7 @@ window.addEventListener('error', function(e){
 <script src="metodo/dados-reels-2.js?v=2026.10.14-metodo-3"></script>
 <script src="metodo/dados-reels-3.js?v=2026.10.14-metodo-3"></script>
 <script src="metodo/dados-anuncios.js?v=2026.10.14-metodo-3"></script>
-<script src="metodo/app.js?v=2026.10.14-metodo-3"></script>
+<script src="metodo/app.js?v=2026.12.27-estudio-6"></script>
 <script>
 (function(){
   var s=document.createElement('script');

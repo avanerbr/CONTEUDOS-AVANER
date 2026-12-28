@@ -496,7 +496,7 @@ function renderHoje(){
   const atrasados = M.reels.filter(r => r.data < t && r.classe !== 'reserva' && !execOf(r.id).publicado);
   const versoes = M.reels.concat(M.ads).filter(versionMismatch);
   const nBloq = M.pendencias.filter(p => p.severidade === 'bloqueio' && pendStatus(p.id) !== 'LIBERADA').length;
-  let h = '<p class="eyebrow">Hoje · '+WEEKDAY[parseISO(t).getDay()]+' '+dateBR(t)+'</p><h2>Painel de hoje</h2>'+
+  let h = '<p class="eyebrow">Hoje · '+WEEKDAY[parseISO(t).getDay()]+' '+dateBR(t)+'</p><h2>Central AVA</h2>'+
     '<p class="lede">Fase '+fase+' · '+esc(F.nome)+' ('+esc(F.periodo)+'). CTA da fase: '+esc(F.cta)+'</p>'+
     '<div class="today-hero">'+
       '<div class="hero-box"><b>'+(dLive > 0 ? dLive : dLive === 0 ? 'HOJE' : '—')+'</b><span>'+(dLive > 0 ? 'dias até a apresentação de '+dateBR(live)+', '+esc(M.campanha.live_hora) : dLive === 0 ? 'apresentação às '+esc(M.campanha.live_hora) : 'apresentação já aconteceu')+'</span></div>'+
@@ -545,7 +545,7 @@ function renderCalendario(){
     }
     h += '</div>';
   }
-  $('#view-calendario').innerHTML = h;
+  $('#view-calendario').innerHTML = h + renderLotes();
   $('#calRes').onchange = e => { store.set('metodo-cal-res', e.target.checked); renderCalendario(); };
   const ht = $('#view-calendario .howto'); if(ht) ht.addEventListener('toggle', () => store.set('metodo-howto-fechado', !ht.open));
 }
@@ -567,7 +567,7 @@ function renderReels(){
     '<div class="subtabs" role="tablist"><button type="button" role="tab" data-reeltab="reels" aria-selected="'+(state.reelTab === 'reels')+'">30 Reels (24 + 6 reservas)</button><button type="button" role="tab" data-reeltab="extras" aria-selected="'+(state.reelTab === 'extras')+'">Banco editorial (16)</button></div>';
   if(state.reelTab === 'extras'){
     h += '<p class="lede">Temas extras com gancho e formato. Antes de produzir, o tema ganha roteiro completo e entra na biblioteca com código próprio.</p><div class="grid">'+M.extras.map(extraCard).join('')+'</div>';
-    $('#view-reels').innerHTML = h; return;
+    $('#view-reels').innerHTML = h + renderFormatos(); return;
   }
   const opt = (v, l, cur) => '<option value="'+esc(v)+'"'+(String(cur) === String(v) ? ' selected' : '')+'>'+esc(l)+'</option>';
   h += '<div class="filters" id="reelFilters">'+
@@ -582,7 +582,7 @@ function renderReels(){
   const list = M.reels.filter(r => (!f.fase || r.fase == f.fase) && (!f.lote || r.lote === f.lote) && (!f.formato || r.formato == f.formato) && (!f.classe || r.classe === f.classe) && matchStatus(r, f.status) &&
     (!q || [r.id, r.tema, r.gancho, r.gancho_alt, r.roteiro.join(' '), r.legenda].join(' ').toLowerCase().includes(q)));
   h += '<p class="count">'+list.length+' de 30</p>'+(list.length ? '<div class="grid">'+list.map(reelCard).join('')+'</div>' : '<p class="empty">Nenhum Reel com esses filtros.</p>');
-  $('#view-reels').innerHTML = h;
+  $('#view-reels').innerHTML = h + renderFormatos();
   $$('#reelFilters [data-f]').forEach(el => el.addEventListener(el.tagName === 'INPUT' ? 'input' : 'change', () => {
     reelFilter[el.dataset.f] = el.value; store.set('metodo-reel-filter', reelFilter);
     const pos = el.tagName === 'INPUT' ? el.selectionStart : null;
@@ -620,7 +620,7 @@ function renderLotes(){
     h += '<div class="section-block"><h3>'+esc(L.nome)+' · '+grav+'/'+reels.length+' gravados'+(bloq ? ' · '+bloq+' bloqueado(s)' : '')+'</h3><p class="muted small">'+esc(L.criterio)+'. Quando: '+esc(L.quando)+'.</p>'+
       '<div class="grid">'+reels.map(reelCard).join('')+(L.extras || []).map(id => extraCard(ITEMS[id])).join('')+'</div></div>';
   });
-  $('#view-lotes').innerHTML = h;
+  return h;
 }
 
 /* ---------- Pendências ---------- */
@@ -695,7 +695,7 @@ function renderFormatos(){
       (xs.length ? '<div class="head small">Banco: '+xs.map(x => '<button type="button" class="pill" data-open="'+x.id+'">'+x.id+'</button>').join(' ')+'</div>' : '')+
       '<div class="meta">'+rs.length+' Reel(s)</div></div>';
   });
-  $('#view-formatos').innerHTML = h+'</div>';
+  return h+'</div>';
 }
 
 /* ---------- Detalhe da peça ---------- */
@@ -809,8 +809,8 @@ function stopTP(){ tp.on = false; cancelAnimationFrame(tp.raf); applyTP(); }
 window.MetodoTP = tp;
 
 /* ---------- Navegação ---------- */
-const VIEWS = ['hoje','calendario','reels','anuncios','lotes','pendencias','resultados','formatos'];
-const RENDER = {hoje:renderHoje, calendario:renderCalendario, reels:renderReels, anuncios:renderAnuncios, lotes:renderLotes, pendencias:renderPendencias, resultados:renderResultados, formatos:renderFormatos};
+const VIEWS = ['hoje','calendario','reels','anuncios','pendencias','resultados'];
+const RENDER = {hoje:renderHoje, calendario:renderCalendario, reels:renderReels, anuncios:renderAnuncios, pendencias:renderPendencias, resultados:renderResultados};
 function goToView(v, push){
   if(!VIEWS.includes(v)) v = 'calendario';
   state.view = v;
@@ -828,7 +828,7 @@ function renderAll(){
 }
 function routeFromHash(){
   const m = location.hash.replace('#', '').split('/');
-  goToView(m[0] || 'calendario', false);
+  goToView(m[0] || 'hoje', false);
   if(m[1] && ITEMS[m[1]]) openDetail(m[1]); else if(state.detail) closeDetail();
 }
 
