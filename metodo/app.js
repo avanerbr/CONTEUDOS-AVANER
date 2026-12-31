@@ -926,9 +926,28 @@ document.addEventListener('click', e => {
   const rl = e.target.closest('[data-act="prodReload"]'); if(rl){ state.prod = null; loadProducao(); }
 });
 
+function renderComecar(){
+  const pOK = id => pendStatus(id) === 'LIBERADA';
+  const grav = id => execOf(id).gravado;
+  const pub = id => execOf(id).publicado;
+  const passos = [
+    { n:1, feito: pOK('N1'), t:'Passar os números do grupo (N1)', d:'Taxa, prazo, parcela e lance de um grupo (ex.: o 10024 quando for criado). A simulação de financiamento (N2) já chegou.' },
+    { n:2, feito: grav('AN01') && grav('AN02') && grav('AN03') && grav('AN06'), t:'Gravar os 4 primeiros anúncios', d:'AN01, AN02, AN03 e AN06 — não dependem de número. Jogue os brutos na pasta METODO do Drive.' },
+    { n:3, feito: pOK('C1') && pOK('C2'), t:'Levantar 2 casos reais', d:'Dois clientes com autorização, pra gravar o anúncio de prova (AN07).' },
+    { n:4, feito: grav('AN04') && grav('AN05'), t:'Gravar os anúncios de conta (AN04, AN05)', d:'Depois do N1. Dá pra gravar com um exemplo genérico e trocar pelos números do grupo depois.' },
+    { n:5, feito: pOK('D1'), t:'Aprovar a landing', d:'Você e o Guilherme montam; você confirma o texto e o link.' },
+    { n:6, feito: pub('AN01') || pub('AN02') || pub('AN03') || pub('AN06'), t:'Subir o teste (R$ 1.500)', d:'Com os primeiros anúncios prontos e a landing no ar.' },
+  ];
+  const n = passos.filter(p => p.feito).length;
+  let h = '<p class="eyebrow">Lançamento</p><h2>Por onde começar</h2><p class="lede">Os 6 passos pra tirar o lançamento do papel, em ordem. Eles se marcam sozinhos conforme você avança.</p>'+
+    '<div class="stats"><div class="stat"><b>'+n+'/6</b><span>passos concluídos</span></div><div class="stat"><b>'+daysBetween(hoje(), M.campanha.live)+'</b><span>dias até a live (25/02)</span></div></div>'+
+    '<div class="grid">'+passos.map(p => '<div class="card'+(p.feito ? ' feito' : '')+'"><div class="head"><span class="code">'+(p.feito ? '✓' : p.n)+'</span><span class="title">'+esc(p.t)+'</span></div><p class="hook">'+esc(p.d)+'</p></div>').join('')+'</div>';
+  $('#view-comecar').innerHTML = h;
+}
+
 /* ---------- Navegação ---------- */
-const VIEWS = ['hoje','producao','calendario','reels','anuncios','pendencias','resultados'];
-const RENDER = {hoje:renderHoje, producao:renderProducao, calendario:renderCalendario, reels:renderReels, anuncios:renderAnuncios, pendencias:renderPendencias, resultados:renderResultados};
+const VIEWS = ['hoje','comecar','producao','calendario','reels','anuncios','pendencias','resultados'];
+const RENDER = {hoje:renderHoje, comecar:renderComecar, producao:renderProducao, calendario:renderCalendario, reels:renderReels, anuncios:renderAnuncios, pendencias:renderPendencias, resultados:renderResultados};
 function goToView(v, push){
   if(!VIEWS.includes(v)) v = 'calendario';
   state.view = v;
