@@ -55,6 +55,7 @@ const state = {
   view: 'hoje',
   detail: null, detailMode: 'roteiro',
   reelTab: 'reels',
+  prod: null, prodOpen: null,   // pauta de vídeos dos agentes (banco do Estúdio), carregada ao entrar
   pendingLocal: null      // alterações feitas sem login (ou por outra conta), aguardando decisão
 };
 // Compatibilidade com a fila da versão anterior (dirty = true).
@@ -225,6 +226,7 @@ const Sync = {
   toLocal(){
     this._sessionEmail = null;
     state.user = null; state.aprovador = false; state.mode = 'local'; state.pendingLocal = null; state.syncing = false;
+    state.prod = null; state.prodOpen = null;
     if(this.channel){ try{ this.sb.removeChannel(this.channel); }catch(e){} this.channel = null; }
     renderAll();
   },
@@ -808,9 +810,103 @@ function startTP(){ tp.on = true; tp.last = 0; tp.raf = requestAnimationFrame(st
 function stopTP(){ tp.on = false; cancelAnimationFrame(tp.raf); applyTP(); }
 window.MetodoTP = tp;
 
+/* ---------- Produção (pauta dos agentes AVA · banco do Estúdio) ---------- */
+const PROD_COLS = [['a_gravar','A gravar'],['gravado','Gravado'],['editado','Editado'],['postado','Postado']];
+const AGENTE_NOME = {ava_vision:'Roteirista (AVA Vision)', ava_cut:'Editor (AVA Cut)', ava_ads:'Gestor de Tráfego (AVA Ads)'};
+const semanaBR = s => s ? String(s).slice(8,10)+'/'+String(s).slice(5,7) : '';
+
+async function loadProducao(){
+  if(!Sync.sb || state.mode !== 'remoto') return;
+  if(state.prod && state.prod.loading) return;
+  state.prod = Object.assign({videos:[], relatorios:[], loaded:false}, state.prod, {loading:true});
+  if(state.view === 'producao') renderProducao();
+  try{
+    const v = await Sync.sb.from('avaner_conteudo_videos').select('*').neq('status','descartado').order('semana', {ascending:false}).order('numero', {ascending:true});
+    if(v.error) throw v.error;
+    const r = await Sync.sb.from('avaner_agentes_relatorios').select('*').order('criado_em', {ascending:false}).limit(6);
+    state.prod = {videos: v.data || [], relatorios: (r && !r.error && r.data) || [], loaded:true, loading:false, erro:''};
+  }catch(e){
+    const msg = String((e && e.message) || e);
+    state.prod = {videos:[], relatorios:[], loaded:true, loading:false, erro:/row-level|permission|membro|JWT/i.test(msg) ? 'Sem permissão para ver a pauta. Confira se o seu e-mail está liberado na equipe.' : 'Erro ao carregar a pauta: '+msg};
+  }
+  if(state.view === 'producao') renderProducao();
+}
+async function setProdStatus(id, status){
+  if(state.mode !== 'remoto' || !Sync.sb || !state.prod) return;
+  const v = state.prod.videos.find(x => x.id === id); if(!v) return;
+  const prev = v.status, prevPost = v.postado_em;
+  v.status = status;
+  if(status === 'postado' && !v.postado_em) v.postado_em = new Date().toISOString();
+  state.prod.erro = ''; renderProducao();
+  const patch = {status, atualizado_em: new Date().toISOString()};
+  if(status === 'postado') patch.postado_em = v.postado_em;
+  try{
+    const res = await Sync.sb.from('avaner_conteudo_videos').update(patch).eq('id', id).select();
+    if(res.error) throw res.error;
+    if(res.data && res.data[0]) Object.assign(v, res.data[0]);
+  }catch(e){
+    v.status = prev; v.postado_em = prevPost;
+    state.prod.erro = 'Não deu para salvar a mudança de etapa: '+String((e && e.message) || e);
+  }
+  if(state.view === 'producao') renderProducao();
+}
+function prodDetalhe(v){
+  const row = (k, val) => val ? '<dt>'+k+'</dt><dd>'+val+'</dd>' : '';
+  const fichas = Array.isArray(v.fichas) && v.fichas.length ? '<ul style="margin:0;padding-left:18px">'+v.fichas.map(f => '<li>'+esc(f)+'</li>').join('')+'</ul>' : '';
+  return '<div class="prod-det"><dl class="kv">'+
+    row('Gancho A', esc(v.gancho_a))+row('Gancho B', esc(v.gancho_b))+row('Texto na tela', esc(v.texto_tela))+
+    row('Roteiro falado', esc(v.roteiro))+row('Direção de edição', esc(v.edicao))+
+    row('Mapa de retenção', esc(v.mapa_retencao))+row('Prova visual', esc(v.prova_visual))+row('Fichas', fichas)+
+    row('Como gravar', esc(v.como_gravar))+row('Final', esc(v.final))+
+    row('Fonte', v.fonte_url ? '<a href="'+esc(v.fonte_url)+'" target="_blank" rel="noopener">abrir notícia</a>' : '')+
+    row('Legenda do post', esc(v.legenda_post))+row('Horário sugerido', esc(v.horario_sugerido))+
+    row('Link do post', v.link_post ? '<a href="'+esc(v.link_post)+'" target="_blank" rel="noopener">ver post</a>' : '')+
+    '</dl></div>';
+}
+function prodCard(v){
+  const aberto = state.prodOpen === v.id;
+  let h = '<div class="card prod-card'+(v.destaque ? ' destaque' : '')+'" data-prodcard="'+esc(v.id)+'">'+
+    '<div class="head"><span class="code">#'+esc(v.numero)+'</span><span class="title">'+esc(v.titulo)+'</span>'+(v.destaque ? '<span class="pill ok">Destaque</span>' : '')+'</div>'+
+    '<div class="head">'+(v.formato ? '<span class="pill">'+esc(v.formato)+'</span>' : '')+(v.peso ? '<span class="pill">'+esc(v.peso)+'</span>' : '')+(v.duracao ? '<span class="pill">'+esc(v.duracao)+'</span>' : '')+'<span class="pill">sem '+esc(semanaBR(v.semana))+'</span>'+(v.origem === 'alerta' ? '<span class="pill atn">alerta</span>' : '')+'</div>';
+  if(v.gancho_a) h += '<p class="hook">“'+esc(v.gancho_a)+'”</p>';
+  h += '<div class="prod-steps">'+PROD_COLS.map(c => '<button type="button" data-prodset="'+c[0]+'" data-prodid="'+esc(v.id)+'"'+(v.status === c[0] ? ' class="on"' : '')+'>'+c[1]+'</button>').join('')+'</div>';
+  if(aberto) h += prodDetalhe(v);
+  return h+'</div>';
+}
+function renderProducao(){
+  const el = $('#view-producao'); if(!el) return;
+  let h = '<p class="eyebrow">Produção</p><h2>Produção</h2><p class="lede">A pauta de vídeos dos agentes AVA: a gravar → gravado → editado → postado. Clique num vídeo para ver o roteiro e a direção de edição. A Jamille marca <b>Postado</b> quando publica.</p>';
+  if(state.mode !== 'remoto' || !Sync.sb){ el.innerHTML = h + '<div class="warnbox">Entre (botão <b>Entrar</b>, no topo) para ver e atualizar a pauta de vídeos.</div>'; return; }
+  const p = state.prod;
+  if(!p || (!p.loaded && !p.loading)){ el.innerHTML = h + '<p class="empty">Carregando a pauta…</p>'; loadProducao(); return; }
+  if(!p.loaded){ el.innerHTML = h + '<p class="empty">Carregando a pauta…</p>'; return; }
+  if(p.erro) h += '<div class="warnbox">'+esc(p.erro)+'</div>';
+  const vids = p.videos || [];
+  const cont = s => vids.filter(v => v.status === s).length;
+  h += '<div class="stats">'+PROD_COLS.map(c => '<div class="stat"><b>'+cont(c[0])+'</b><span>'+c[1]+'</span></div>').join('')+'</div>';
+  h += '<div class="prod-cols">'+PROD_COLS.map(c => {
+    const list = vids.filter(v => v.status === c[0]);
+    return '<div class="prod-col c-'+c[0]+'"><h4><span class="dot"></span>'+c[1]+'<span class="n">'+list.length+'</span></h4>'+(list.length ? list.map(prodCard).join('') : '<p class="empty" style="padding:8px 4px">—</p>')+'</div>';
+  }).join('')+'</div>';
+  if(p.relatorios && p.relatorios.length){
+    h += '<div class="section-block"><h3>Relatórios dos agentes</h3>'+p.relatorios.map(r =>
+      '<div class="pend"><h4><span class="sinal '+esc(r.sinal || '')+'"></span>'+esc(AGENTE_NOME[r.agente] || r.agente)+' · '+esc(r.titulo)+'</h4>'+(r.resumo ? '<p>'+esc(r.resumo)+'</p>' : '')+'<p class="small muted">'+esc(hhmm(r.criado_em))+'</p></div>').join('')+'</div>';
+  }
+  h += '<div class="d-actions"><button type="button" class="btn small" data-act="prodReload">Atualizar</button></div>';
+  el.innerHTML = h;
+}
+document.addEventListener('click', e => {
+  const sb = e.target.closest('[data-prodset]');
+  if(sb){ setProdStatus(sb.dataset.prodid, sb.dataset.prodset); return; }
+  if(e.target.closest('#view-producao a')) return;   // deixa links (fonte/post) abrirem sem fechar o cartão
+  const card = e.target.closest('#view-producao [data-prodcard]');
+  if(card){ const id = card.dataset.prodcard; state.prodOpen = (state.prodOpen === id) ? null : id; renderProducao(); return; }
+  const rl = e.target.closest('[data-act="prodReload"]'); if(rl){ state.prod = null; loadProducao(); }
+});
+
 /* ---------- Navegação ---------- */
-const VIEWS = ['hoje','calendario','reels','anuncios','pendencias','resultados'];
-const RENDER = {hoje:renderHoje, calendario:renderCalendario, reels:renderReels, anuncios:renderAnuncios, pendencias:renderPendencias, resultados:renderResultados};
+const VIEWS = ['hoje','producao','calendario','reels','anuncios','pendencias','resultados'];
+const RENDER = {hoje:renderHoje, producao:renderProducao, calendario:renderCalendario, reels:renderReels, anuncios:renderAnuncios, pendencias:renderPendencias, resultados:renderResultados};
 function goToView(v, push){
   if(!VIEWS.includes(v)) v = 'calendario';
   state.view = v;

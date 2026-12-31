@@ -234,3 +234,29 @@ footer{max-width:1180px;margin:0 auto;padding:16px;border-top:1px solid var(--li
 .howto summary{cursor:pointer;font-weight:700}
 .howto ol{margin:8px 0 2px;padding-left:20px}
 .howto li{margin:4px 0}
+
+/* Produção (pauta dos agentes AVA) */
+.prod-cols{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start}
+@media (max-width:960px){.prod-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.prod-cols{grid-template-columns:1fr}}
+.prod-col{background:var(--paper-raised);border:1px solid var(--line);border-radius:var(--radius);padding:10px}
+.prod-col>h4{margin:0 0 8px;display:flex;align-items:center;gap:7px;font:600 13px var(--font-display)}
+.prod-col>h4 .n{margin-left:auto;font:600 11px var(--font-mono);color:var(--ink-soft)}
+.prod-col>h4 .dot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--ink-soft)}
+.prod-col.c-a_gravar>h4 .dot{background:var(--track)}
+.prod-col.c-gravado>h4 .dot{background:var(--gold)}
+.prod-col.c-editado>h4 .dot{background:var(--accent)}
+.prod-col.c-postado>h4 .dot{background:var(--positive)}
+.prod-card{margin-bottom:10px;padding:10px 12px;cursor:pointer}
+.prod-card:last-child{margin-bottom:0}
+.prod-card.destaque{border-color:var(--accent)}
+.prod-steps{display:flex;gap:3px;margin-top:8px}
+.prod-steps button{flex:1;border:1px solid var(--line);background:var(--card);border-radius:6px;padding:4px 2px;font:600 10px/1.2 var(--font-mono);color:var(--ink-soft)}
+.prod-steps button:hover{border-color:var(--ink-soft);color:var(--ink)}
+.prod-steps button.on{background:var(--positive);color:#fff;border-color:var(--positive)}
+.prod-det{margin-top:10px;padding-top:10px;border-top:1px solid var(--line-soft)}
+.prod-det .kv{grid-template-columns:116px 1fr}
+.sinal{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle;background:var(--ink-soft)}
+.sinal.verde{background:var(--positive)}
+.sinal.amarelo{background:var(--gold)}
+.sinal.vermelho{background:var(--alert)}
