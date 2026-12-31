@@ -260,3 +260,7 @@ footer{max-width:1180px;margin:0 auto;padding:16px;border-top:1px solid var(--li
 .sinal.verde{background:var(--positive)}
 .sinal.amarelo{background:var(--gold)}
 .sinal.vermelho{background:var(--alert)}
+.prod-steps.big{margin:6px 0 2px;max-width:420px}
+.prod-steps.big button{padding:8px 4px;font:600 12px/1.2 var(--font-mono)}
+.prod-det{margin-top:14px;padding-top:0;border-top:0}
+.prod-det dd{white-space:pre-line}

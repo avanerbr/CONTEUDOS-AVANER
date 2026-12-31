@@ -721,7 +721,7 @@ function openDetail(id, mode){
   $('#detail').hidden = false; document.body.style.overflow = 'hidden';
 }
 function closeDetail(){
-  state.detail = null; $('#detail').hidden = true; document.body.style.overflow = '';
+  state.detail = null; state.prodOpen = null; $('#detail').hidden = true; document.body.style.overflow = '';
   history.replaceState(null, '', '#'+state.view);
 }
 function renderDetail(){
@@ -837,7 +837,7 @@ async function setProdStatus(id, status){
   const prev = v.status, prevPost = v.postado_em;
   v.status = status;
   if(status === 'postado' && !v.postado_em) v.postado_em = new Date().toISOString();
-  state.prod.erro = ''; renderProducao();
+  state.prod.erro = ''; renderProducao(); if(state.prodOpen) renderProdDetail();
   const patch = {status, atualizado_em: new Date().toISOString()};
   if(status === 'postado') patch.postado_em = v.postado_em;
   try{
@@ -849,6 +849,7 @@ async function setProdStatus(id, status){
     state.prod.erro = 'Não deu para salvar a mudança de etapa: '+String((e && e.message) || e);
   }
   if(state.view === 'producao') renderProducao();
+  if(state.prodOpen) renderProdDetail();
 }
 function prodDetalhe(v){
   const row = (k, val) => val ? '<dt>'+k+'</dt><dd>'+val+'</dd>' : '';
@@ -864,14 +865,28 @@ function prodDetalhe(v){
     '</dl></div>';
 }
 function prodCard(v){
-  const aberto = state.prodOpen === v.id;
-  let h = '<div class="card prod-card'+(v.destaque ? ' destaque' : '')+'" data-prodcard="'+esc(v.id)+'">'+
+  let h = '<div class="card prod-card" data-prodcard="'+esc(v.id)+'">'+
     '<div class="head"><span class="code">#'+esc(v.numero)+'</span><span class="title">'+esc(v.titulo)+'</span>'+(v.destaque ? '<span class="pill ok">Destaque</span>' : '')+'</div>'+
     '<div class="head">'+(v.formato ? '<span class="pill">'+esc(v.formato)+'</span>' : '')+(v.peso ? '<span class="pill">'+esc(v.peso)+'</span>' : '')+(v.duracao ? '<span class="pill">'+esc(v.duracao)+'</span>' : '')+'<span class="pill">sem '+esc(semanaBR(v.semana))+'</span>'+(v.origem === 'alerta' ? '<span class="pill atn">alerta</span>' : '')+'</div>';
   if(v.gancho_a) h += '<p class="hook">“'+esc(v.gancho_a)+'”</p>';
   h += '<div class="prod-steps">'+PROD_COLS.map(c => '<button type="button" data-prodset="'+c[0]+'" data-prodid="'+esc(v.id)+'"'+(v.status === c[0] ? ' class="on"' : '')+'>'+c[1]+'</button>').join('')+'</div>';
-  if(aberto) h += prodDetalhe(v);
   return h+'</div>';
+}
+function openProdDetail(id){
+  if(!state.prod) return;
+  const v = state.prod.videos.find(x => x.id === id); if(!v) return;
+  state.prodOpen = id; renderProdDetail();
+  $('#detail').hidden = false; document.body.style.overflow = 'hidden';
+}
+function renderProdDetail(){
+  const id = state.prodOpen; if(!id || !state.prod) return;
+  const v = state.prod.videos.find(x => x.id === id); if(!v){ closeDetail(); return; }
+  const origem = v.origem === 'alerta' ? 'Alerta' : v.origem === 'extra' ? 'Fora da pauta' : v.origem === 'manual' ? 'Manual' : 'Pauta';
+  let h = '<div class="d-top"><div><p class="eyebrow">Produção · '+esc(origem)+' · sem '+esc(semanaBR(v.semana))+'</p><h2>#'+esc(v.numero)+' · '+esc(v.titulo)+'</h2></div><button type="button" class="btn" data-act="closeDetail" aria-label="Fechar">Fechar ✕</button></div>';
+  h += '<div class="head">'+(v.destaque ? '<span class="pill ok">Destaque</span>' : '')+(v.formato ? '<span class="pill">'+esc(v.formato)+'</span>' : '')+(v.peso ? '<span class="pill">'+esc(v.peso)+'</span>' : '')+(v.duracao ? '<span class="pill">'+esc(v.duracao)+'</span>' : '')+'</div>';
+  h += '<h3 style="margin-top:14px">Etapa</h3><div class="prod-steps big">'+PROD_COLS.map(c => '<button type="button" data-prodset="'+c[0]+'" data-prodid="'+esc(v.id)+'"'+(v.status === c[0] ? ' class="on"' : '')+'>'+c[1]+'</button>').join('')+'</div>';
+  h += prodDetalhe(v);
+  $('#detailPanel').innerHTML = h;
 }
 function renderProducao(){
   const el = $('#view-producao'); if(!el) return;
@@ -896,11 +911,11 @@ function renderProducao(){
   el.innerHTML = h;
 }
 document.addEventListener('click', e => {
-  const sb = e.target.closest('[data-prodset]');
-  if(sb){ setProdStatus(sb.dataset.prodid, sb.dataset.prodset); return; }
-  if(e.target.closest('#view-producao a')) return;   // deixa links (fonte/post) abrirem sem fechar o cartão
+  const sbtn = e.target.closest('[data-prodset]');
+  if(sbtn){ setProdStatus(sbtn.dataset.prodid, sbtn.dataset.prodset); return; }
+  if(e.target.closest('#detailPanel a') || e.target.closest('#view-producao a')) return;   // deixa links (fonte/post) abrirem normal
   const card = e.target.closest('#view-producao [data-prodcard]');
-  if(card){ const id = card.dataset.prodcard; state.prodOpen = (state.prodOpen === id) ? null : id; renderProducao(); return; }
+  if(card){ openProdDetail(card.dataset.prodcard); return; }
   const rl = e.target.closest('[data-act="prodReload"]'); if(rl){ state.prod = null; loadProducao(); }
 });
 
@@ -991,7 +1006,7 @@ $('#tpClose').onclick = closeTP;
 $('#tpScroll').addEventListener('click', () => tp.on ? stopTP() : startTP());
 document.addEventListener('keydown', e => {
   if(!$('#tp').hidden){ if(e.key === 'Escape') closeTP(); if(e.key === ' '){ e.preventDefault(); tp.on ? stopTP() : startTP(); } return; }
-  if(e.key === 'Escape' && state.detail) closeDetail();
+  if(e.key === 'Escape' && (state.detail || state.prodOpen)) closeDetail();
 });
 
 /* Login */
