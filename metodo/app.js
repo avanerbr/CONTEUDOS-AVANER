@@ -511,7 +511,7 @@ function renderHoje(){
   if(atrasados.length) h += '<div class="warnbox"><b>Data passou e não está publicado:</b> '+atrasados.map(r => '<button type="button" class="pill pub" data-open="'+r.id+'">'+r.id+'</button>').join(' ')+'</div>';
   h += '<div class="section-block"><h3>Para publicar hoje</h3>'+(doDia.length ? '<div class="grid">'+doDia.map(reelCard).join('')+'</div>' : '<p class="empty">Nenhum Reel programado para hoje.</p>')+'</div>';
   h += '<div class="section-block"><h3>Próximos 7 dias</h3>'+(prox.length ? '<div class="grid">'+prox.map(reelCard).join('')+'</div>' : '<p class="empty">Nada programado nos próximos 7 dias.</p>')+'</div>';
-  h += '<div class="section-block"><h3>Anúncios do período</h3>'+(adsAtivos.length ? '<div class="grid">'+adsAtivos.map(adCard).join('')+'</div>' : '<p class="empty">Nenhum anúncio no período de hoje. O teste começa em 26/10.</p>')+'</div>';
+  h += '<div class="section-block"><h3>Anúncios do período</h3>'+(adsAtivos.length ? '<div class="grid">'+adsAtivos.map(adCard).join('')+'</div>' : '<p class="empty">Nenhum anúncio no período de hoje. O teste começa em 15/01.</p>')+'</div>';
   h += '<div class="section-block"><h3>Fila de gravação (liberados, por lote)</h3>'+(fila.length ? '<div class="grid">'+fila.slice(0, 8).map(i => i.tipo === 'ad' ? adCard(i) : reelCard(i)).join('')+'</div><p class="count">'+fila.length+' peça(s) liberada(s) para gravar. Mostrando as 8 primeiras.</p>' : '<p class="empty">Nenhuma peça liberada aguardando gravação.</p>')+'</div>';
   $('#view-hoje').innerHTML = h;
 }
@@ -519,7 +519,7 @@ function renderHoje(){
 /* ---------- Calendário ---------- */
 function renderCalendario(){
   const t = hoje(); const showRes = store.get('metodo-cal-res', true);
-  let h = '<p class="eyebrow">Seu plano de trabalho</p><h2>Calendário</h2><p class="lede">Reels de 31/10 a 29/11 e início dos anúncios. Cada peça mostra o próximo passo. Borda verde: publicado. Borda vermelha: bloqueado. Tracejado: reserva.</p>'+
+  let h = '<p class="eyebrow">Seu plano de trabalho</p><h2>Calendário</h2><p class="lede">Reels de 15/01 a 09/03 e início dos anúncios. Cada peça mostra o próximo passo. Borda verde: publicado. Borda vermelha: bloqueado. Tracejado: reserva.</p>'+
     '<details class="howto" '+(store.get('metodo-howto-fechado', false) ? '' : 'open')+'><summary>Como trabalhar pelo calendário</summary><ol>'+
       '<li><b>Clique numa peça</b> do dia. Abre a ficha com o roteiro, o guia, o cenário e a câmera.</li>'+
       '<li>Cada peça mostra o <b>próximo passo</b>: aprovar, gravar, editar ou publicar. Vermelho = bloqueado (a ficha diz o que falta e qual é a alternativa).</li>'+
@@ -595,9 +595,9 @@ function renderReels(){
 
 /* ---------- Anúncios ---------- */
 const VERBA = [
-  {fase:'Teste', periodo:'26/10 a 08/11', valor:1500, nota:'AN01, AN02 e AN03; AN04 e AN05 só com números liberados.'},
-  {fase:'Captação', periodo:'09/11 a 16/11', valor:3000, nota:'Os 2 ou 3 melhores do teste + AN06 e AN09. AN07, AN08 e AN10 conforme liberação e resultado.'},
-  {fase:'Remarketing', periodo:'17/11 a 27/11', valor:500, nota:'AN11 e AN12. AN13 só com a condição aprovada (T1).'},
+  {fase:'Teste', periodo:'15/01 a 31/01', valor:1500, nota:'AN01, AN02 e AN03; AN04 e AN05 só com números liberados.'},
+  {fase:'Captação', periodo:'01/02 a 24/02', valor:3000, nota:'Os 2 ou 3 melhores do teste + AN06 e AN09. AN07, AN08 e AN10 conforme liberação e resultado.'},
+  {fase:'Remarketing', periodo:'18/02 a 27/02', valor:500, nota:'AN11 e AN12. AN13 só com a condição aprovada (T1).'},
   {fase:'Reserva', periodo:'condicional', valor:5000, nota:'Só se o custo por inscrição e o custo por diagnóstico estiverem dentro da meta. Decisão do Michael.'}
 ];
 function renderAnuncios(){

@@ -1,7 +1,7 @@
-/* Reels M21 a M30 — Fase 3 (17/11 a 27/11) e Fase 4 (a partir de 28/11) */
+/* Reels M21 a M30 — Fase 3 (25/02 a 07/03) e Fase 4 (a partir de 08/03) */
 window.METODO.reels.push(
 {
-  id: 'M21', data: '2026-11-20', hora: '10h', fase: 3, classe: 'prioritario', formato: 1, lote: 'L4', versao: '1.0',
+  id: 'M21', data: '2027-02-28', hora: '10h', fase: 3, classe: 'prioritario', formato: 1, lote: 'L4', versao: '1.0',
   tema: 'Pergunta real da live', objetivo: 'Engajamento e prova social', duracao: '45 a 60s',
   texto_tela: 'Pergunta real recebida na live, lida na tela',
   gancho: 'Me perguntaram na live e eu não tive tempo de responder direito.',
@@ -23,7 +23,7 @@ window.METODO.reels.push(
   deps: ['V1', 'Q1', 'D2']
 },
 {
-  id: 'M22', data: '2026-11-21', hora: '10h', fase: 3, classe: 'reserva', formato: 9, lote: 'L4', versao: '1.0',
+  id: 'M22', data: '2027-03-01', hora: '10h', fase: 3, classe: 'reserva', formato: 9, lote: 'L4', versao: '1.0',
   tema: 'Caso real 2', objetivo: 'Prova', duracao: '60 a 90s',
   texto_tela: 'O QUE EU FALEI PRA ELE NÃO FAZER',
   gancho: 'O que eu falei pra ele não fazer.',
@@ -46,7 +46,7 @@ window.METODO.reels.push(
   deps: ['C2', 'D2']
 },
 {
-  id: 'M23', data: '2026-11-22', hora: '10h', fase: 3, classe: 'prioritario', formato: 8, lote: 'L1', versao: '1.1',
+  id: 'M23', data: '2027-03-02', hora: '10h', fase: 3, classe: 'prioritario', formato: 8, lote: 'L1', versao: '1.1',
   tema: 'A checagem antes de assinar', objetivo: 'Confiança', duracao: '55 a 70s',
   texto_tela: 'CONFIRA ISSO ANTES DE ASSINAR QUALQUER CONSÓRCIO',
   gancho: 'Antes de assinar qualquer consórcio, faz essa checagem.',
@@ -78,7 +78,7 @@ window.METODO.reels.push(
   deps: ['B1', 'D2']
 },
 {
-  id: 'M24', data: '2026-11-23', hora: '12h15', fase: 3, classe: 'prioritario', formato: 5, lote: 'L3', versao: '1.1',
+  id: 'M24', data: '2027-03-03', hora: '12h15', fase: 3, classe: 'prioritario', formato: 5, lote: 'L3', versao: '1.1',
   tema: 'Como é o diagnóstico', objetivo: 'Conversão', duracao: '45 a 60s',
   texto_tela: 'COMO FUNCIONA O DIAGNÓSTICO',
   gancho: 'Tem dia que eu termino uma reunião dizendo: não faça.',
@@ -102,7 +102,7 @@ window.METODO.reels.push(
   deps: ['D2', 'R1']
 },
 {
-  id: 'M25', data: '2026-11-24', hora: '19h', fase: 3, classe: 'prioritario', formato: 6, lote: 'L2', versao: '1.1',
+  id: 'M25', data: '2027-03-04', hora: '19h', fase: 3, classe: 'prioritario', formato: 6, lote: 'L2', versao: '1.1',
   tema: 'Contemplou. E agora?', objetivo: 'Autoridade', duracao: '60 a 90s',
   texto_tela: 'COMPRAR, USAR OU VENDER A CARTA?',
   gancho: 'Contemplou. E agora: comprar, usar ou vender a carta?',
@@ -126,7 +126,7 @@ window.METODO.reels.push(
   deps: ['N1', 'E1', 'D2']
 },
 {
-  id: 'M26', data: '2026-11-25', hora: '12h15', fase: 3, classe: 'prioritario', formato: 4, lote: 'L1', versao: '1.0',
+  id: 'M26', data: '2027-03-05', hora: '12h15', fase: 3, classe: 'prioritario', formato: 4, lote: 'L1', versao: '1.0',
   tema: 'Mesma renda, planos diferentes', objetivo: 'Valorizar a consultoria', duracao: '60 a 75s',
   texto_tela: 'MESMA RENDA. PLANOS OPOSTOS.',
   gancho: 'Duas pessoas ganham a mesma coisa. E eu montaria planos completamente diferentes pra cada uma.',
@@ -153,7 +153,7 @@ window.METODO.reels.push(
   deps: ['D2']
 },
 {
-  id: 'M27', data: '2026-11-26', hora: '19h', fase: 3, classe: 'reserva', formato: 10, lote: 'L3', versao: '1.1',
+  id: 'M27', data: '2027-03-06', hora: '19h', fase: 3, classe: 'reserva', formato: 10, lote: 'L3', versao: '1.1',
   tema: 'Fim da turma fundadora', objetivo: 'Conversão', duracao: '30 a 40s',
   texto_tela: 'A TURMA FUNDADORA FECHA AMANHÃ',
   gancho: 'A turma fundadora fecha amanhã.',
@@ -170,13 +170,13 @@ window.METODO.reels.push(
   ],
   guia: ['Fecha amanhã.', 'O que a condição inclui.', 'Por que tem prazo: agenda limitada.', 'Só para quem já fez a conta.', 'Link no perfil.'],
   edicao: 'Data de encerramento na tela.',
-  legenda: 'A condição da turma fundadora vale até 27/11. Só faz sentido pra quem já fez a conta.',
+  legenda: 'A condição da turma fundadora vale até 27/02. Só faz sentido pra quem já fez a conta.',
   cta: 'O link tá no perfil.',
   anuncio: 'Alto em remarketing (AN13).',
   deps: ['T1', 'D2']
 },
 {
-  id: 'M28', data: '2026-11-27', hora: '12h15', fase: 3, classe: 'prioritario', formato: 7, lote: 'L3', versao: '1.0',
+  id: 'M28', data: '2027-03-07', hora: '12h15', fase: 3, classe: 'prioritario', formato: 7, lote: 'L3', versao: '1.0',
   tema: 'Black Friday de patrimônio não existe', objetivo: 'Autoridade no dia de maior ruído', duracao: '40 a 55s',
   texto_tela: 'BLACK FRIDAY DE PATRIMÔNIO NÃO EXISTE',
   gancho: 'Black Friday de patrimônio não existe.',
@@ -200,7 +200,7 @@ window.METODO.reels.push(
   deps: ['T1', 'D2']
 },
 {
-  id: 'M29', data: '2026-11-28', hora: '10h', fase: 4, classe: 'prioritario', formato: 1, lote: 'L4', versao: '1.0',
+  id: 'M29', data: '2027-03-08', hora: '10h', fase: 4, classe: 'prioritario', formato: 1, lote: 'L4', versao: '1.0',
   tema: 'Vocês perguntaram', objetivo: 'Abrir o motor contínuo', duracao: '45 a 60s',
   texto_tela: 'Pergunta real recebida, lida na tela',
   gancho: 'A pergunta que mais chegou essa semana.',
@@ -222,7 +222,7 @@ window.METODO.reels.push(
   deps: ['Q1']
 },
 {
-  id: 'M30', data: '2026-11-29', hora: '10h', fase: 4, classe: 'reserva', formato: 5, lote: 'L4', versao: '1.1', gancho_padrao: 'B',
+  id: 'M30', data: '2027-03-09', hora: '10h', fase: 4, classe: 'reserva', formato: 5, lote: 'L4', versao: '1.1', gancho_padrao: 'B',
   tema: 'O que eu aprendi', objetivo: 'Autoridade e vínculo', duracao: '45 a 60s',
   texto_tela: '3 COISAS QUE O CONSÓRCIO ME ENSINOU',
   gancho: 'Três coisas que eu aprendi em catorze anos de consórcio.',

@@ -1,7 +1,7 @@
-/* Reels M01 a M10 — Fase 1 (31/10 a 08/11) e início da Fase 2 */
+/* Reels M01 a M10 — Fase 1 (15/01 a 31/01) e início da Fase 2 */
 window.METODO.reels.push(
 {
-  id: 'M01', data: '2026-10-31', hora: '10h', fase: 1, classe: 'prioritario', formato: 10, lote: 'L1', versao: '1.2',
+  id: 'M01', data: '2027-01-15', hora: '10h', fase: 1, classe: 'prioritario', formato: 10, lote: 'L1', versao: '1.2',
   tema: 'Riqueza que não aparece (Goiânia)', objetivo: 'Alcance local e identificação', duracao: '35 a 45s',
   texto_tela: 'NEM SEMPRE QUEM APARENTA TER MAIS É QUEM TEM MAIS',
   gancho: 'Goiânia tem um tipo de riqueza que muita gente de fora não entende.',
@@ -32,7 +32,7 @@ window.METODO.reels.push(
   deps: ['R1']
 },
 {
-  id: 'M02', data: '2026-11-01', hora: '10h', fase: 1, classe: 'prioritario', formato: 1, lote: 'L1', versao: '1.1',
+  id: 'M02', data: '2027-01-17', hora: '10h', fase: 1, classe: 'prioritario', formato: 1, lote: 'L1', versao: '1.1',
   tema: 'R$ 3 mil livres por mês', objetivo: 'Qualificação', duracao: '60 a 75s',
   texto_tela: 'Caixa de pergunta com o rótulo “dúvida comum”: TENHO R$ 3 MIL LIVRES POR MÊS. VALE A PENA FAZER CONSÓRCIO?',
   gancho: 'Tenho três mil reais livres por mês. Vale a pena fazer consórcio?',
@@ -62,7 +62,7 @@ window.METODO.reels.push(
   deps: []
 },
 {
-  id: 'M03', data: '2026-11-02', hora: '10h', fase: 1, classe: 'prioritario', formato: 10, lote: 'L1', versao: '1.1',
+  id: 'M03', data: '2027-01-19', hora: '10h', fase: 1, classe: 'prioritario', formato: 10, lote: 'L1', versao: '1.1',
   tema: 'Cinco regras de dinheiro', objetivo: 'Alcance e salvamentos', duracao: '45 a 55s',
   texto_tela: '5 REGRAS DE QUEM CONSTRÓI PATRIMÔNIO',
   gancho: 'Cinco regras de dinheiro que eu vejo em quem constrói patrimônio. Salva esse vídeo.',
@@ -93,7 +93,7 @@ window.METODO.reels.push(
   deps: []
 },
 {
-  id: 'M04', data: '2026-11-03', hora: '19h', fase: 1, classe: 'prioritario', formato: 2, lote: 'L2', versao: '1.2',
+  id: 'M04', data: '2027-01-21', hora: '19h', fase: 1, classe: 'prioritario', formato: 2, lote: 'L2', versao: '1.2',
   tema: 'Consórcio não tem juros, mas tem custo', objetivo: 'Autoridade', duracao: '75 a 100s',
   texto_tela: 'NÃO TEM JUROS. MAS TEM CUSTO.',
   gancho: 'Consórcio não tem juros. Mas isso não quer dizer que ele seja de graça.',
@@ -126,7 +126,7 @@ window.METODO.reels.push(
   deps: ['N1', 'N2']
 },
 {
-  id: 'M05', data: '2026-11-04', hora: '12h15', fase: 1, classe: 'prioritario', formato: 10, lote: 'L1', versao: '1.1',
+  id: 'M05', data: '2027-01-23', hora: '12h15', fase: 1, classe: 'prioritario', formato: 10, lote: 'L1', versao: '1.1',
   tema: 'Ganha R$ 20 mil e não constrói patrimônio', objetivo: 'Identificação e alcance', duracao: '50 a 60s',
   texto_tela: 'GANHA BEM. MAS NÃO CONSTRÓI NADA.',
   gancho: 'Tem gente que ganha vinte mil reais por mês e, daqui a dez anos, vai ter o mesmo patrimônio que tem hoje.',
@@ -156,7 +156,7 @@ window.METODO.reels.push(
   deps: []
 },
 {
-  id: 'M06', data: '2026-11-05', hora: '19h', fase: 1, classe: 'prioritario', formato: 6, lote: 'L2', versao: '1.0',
+  id: 'M06', data: '2027-01-25', hora: '19h', fase: 1, classe: 'prioritario', formato: 6, lote: 'L2', versao: '1.0',
   tema: 'A conta dos R$ 300 mil', objetivo: 'Autoridade e geração de lead', duracao: '80 a 110s',
   texto_tela: 'R$ 300 MIL: UM IMÓVEL OU UM PLANO?',
   gancho: 'Você tem trezentos mil reais. Compra um imóvel à vista, ou faz outra conta?',
@@ -187,7 +187,7 @@ window.METODO.reels.push(
   deps: ['N1', 'E1', 'K1', 'S1']
 },
 {
-  id: 'M07', data: '2026-11-06', hora: '12h15', fase: 1, classe: 'prioritario', formato: 3, lote: 'L1', versao: '1.1',
+  id: 'M07', data: '2027-01-27', hora: '12h15', fase: 1, classe: 'prioritario', formato: 3, lote: 'L1', versao: '1.1',
   tema: 'Antes de seguir um conselho', objetivo: 'Alcance com autoridade', duracao: '35 a 45s',
   texto_tela: '“CONSÓRCIO É FURADA.”',
   gancho: 'Antes de seguir um conselho sobre dinheiro, descubra se a pessoa entende os riscos daquela decisão.',
@@ -218,7 +218,7 @@ window.METODO.reels.push(
   deps: []
 },
 {
-  id: 'M08', data: '2026-11-07', hora: '10h', fase: 1, classe: 'prioritario', formato: 8, lote: 'L2', versao: '1.1',
+  id: 'M08', data: '2027-01-29', hora: '10h', fase: 1, classe: 'prioritario', formato: 8, lote: 'L2', versao: '1.1',
   tema: 'Depois da assinatura', objetivo: 'Diferenciação', duracao: '60 a 75s',
   texto_tela: 'DEPOIS QUE VOCÊ ASSINA, COMEÇA O MEU TRABALHO',
   gancho: 'A maioria das pessoas acha que o trabalho termina quando o cliente assina. Aqui, é aí que ele começa.',
@@ -249,7 +249,7 @@ window.METODO.reels.push(
   deps: ['P1']
 },
 {
-  id: 'M09', data: '2026-11-08', hora: '10h', fase: 1, classe: 'reserva', formato: 1, lote: 'L2', versao: '1.0',
+  id: 'M09', data: '2027-01-31', hora: '10h', fase: 1, classe: 'reserva', formato: 1, lote: 'L2', versao: '1.0',
   tema: 'Meia parcela: fiz besteira?', objetivo: 'Lead de quem já tem cota', duracao: '45 a 60s',
   texto_tela: 'Caixa “dúvida comum”: FIZ CONSÓRCIO DE MEIA PARCELA. FIZ BESTEIRA?',
   gancho: 'Fiz consórcio de meia parcela. Fiz besteira?',
@@ -280,7 +280,7 @@ window.METODO.reels.push(
   deps: ['H1']
 },
 {
-  id: 'M10', data: '2026-11-09', hora: '12h15', fase: 2, classe: 'prioritario', formato: 4, lote: 'L2', versao: '1.0',
+  id: 'M10', data: '2027-02-01', hora: '12h15', fase: 2, classe: 'prioritario', formato: 4, lote: 'L2', versao: '1.0',
   tema: 'Quando eu recomendo e quando não', objetivo: 'Autoridade e abertura das inscrições', duracao: '60 a 75s',
   texto_tela: '3 SIM. 3 NÃO.',
   gancho: 'Tem três situações em que eu recomendo consórcio. E três em que eu não recomendo.',
@@ -303,7 +303,7 @@ window.METODO.reels.push(
     'As três em que não recomendo: precisa do bem agora, sem reserva, expectativa de lucro rápido ou contemplação garantida.',
     'A pergunta do Guilherme: isso não te faz perder venda?',
     'A resposta: cliente no plano errado sai no primeiro aperto.',
-    'Menção leve à apresentação de 17/11.'
+    'Menção leve à apresentação de 25/02.'
   ],
   edicao: 'Coluna “SIM” em verde e “NÃO” em laranja, preenchidas conforme a fala. Nome do Guilherme na tela na primeira pergunta.',
   legenda: 'Consórcio não é pra todo mundo. Três situações em que eu recomendo, três em que eu digo não. Dia 17 eu explico os critérios ao vivo.',

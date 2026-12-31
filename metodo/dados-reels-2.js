@@ -1,7 +1,7 @@
-/* Reels M11 a M20 — Fase 2 (09/11 a 16/11) e início da Fase 3 */
+/* Reels M11 a M20 — Fase 2 (01/02 a 24/02) e início da Fase 3 */
 window.METODO.reels.push(
 {
-  id: 'M11', data: '2026-11-10', hora: '19h', fase: 2, classe: 'prioritario', formato: 4, lote: 'L2', versao: '1.3',
+  id: 'M11', data: '2027-02-04', hora: '19h', fase: 2, classe: 'prioritario', formato: 4, lote: 'L2', versao: '1.3',
   tema: 'Dois anos sem contemplar', objetivo: 'Objeção e confiança', duracao: '75 a 90s',
   texto_tela: '2 ANOS PAGANDO E NADA DE CONTEMPLAR?',
   gancho: 'Michael, e se a pessoa passar dois anos pagando e não for contemplada?',
@@ -33,7 +33,7 @@ window.METODO.reels.push(
   deps: ['J1', 'P1']
 },
 {
-  id: 'M12', data: '2026-11-11', hora: '12h15', fase: 2, classe: 'prioritario', formato: 3, lote: 'L2', versao: '1.1',
+  id: 'M12', data: '2027-02-08', hora: '12h15', fase: 2, classe: 'prioritario', formato: 3, lote: 'L2', versao: '1.1',
   tema: 'Dinheiro perdido sem perceber', objetivo: 'Alcance com autoridade', duracao: '45 a 60s',
   texto_tela: '“QUEM GANHA MAIS, GUARDA MAIS.” SERÁ?',
   gancho: 'Tem gente perdendo dinheiro todo mês sem perceber.',
@@ -64,7 +64,7 @@ window.METODO.reels.push(
   deps: ['F1']
 },
 {
-  id: 'M13', data: '2026-11-12', hora: '19h', fase: 2, classe: 'prioritario', formato: 2, lote: 'L2', versao: '1.0',
+  id: 'M13', data: '2027-02-11', hora: '19h', fase: 2, classe: 'prioritario', formato: 2, lote: 'L2', versao: '1.0',
   tema: 'Por que algumas pessoas compram mais imóveis', objetivo: 'Autoridade e geração de lead', duracao: '80 a 110s',
   texto_tela: 'MAIS IMÓVEIS SEM MAIS DINHEIRO?',
   gancho: 'Por que algumas pessoas compram mais imóveis sem ter mais dinheiro na mão?',
@@ -96,7 +96,7 @@ window.METODO.reels.push(
   deps: ['N1', 'N2', 'E1', 'K1', 'S1']
 },
 {
-  id: 'M14', data: '2026-11-13', hora: '12h15', fase: 2, classe: 'prioritario', formato: 7, lote: 'L1', versao: '1.1',
+  id: 'M14', data: '2027-02-14', hora: '12h15', fase: 2, classe: 'prioritario', formato: 7, lote: 'L1', versao: '1.1',
   tema: 'Reserva antes de tudo', objetivo: 'Qualificação', duracao: '45 a 60s',
   texto_tela: 'MITO: QUEM GANHA BEM NÃO PRECISA DE RESERVA',
   gancho: 'Mito: quem ganha bem não precisa de reserva de emergência.',
@@ -127,7 +127,7 @@ window.METODO.reels.push(
   deps: []
 },
 {
-  id: 'M15', data: '2026-11-14', hora: '10h', fase: 2, classe: 'prioritario', formato: 9, lote: 'L3', versao: '1.0',
+  id: 'M15', data: '2027-02-17', hora: '10h', fase: 2, classe: 'prioritario', formato: 9, lote: 'L3', versao: '1.0',
   tema: 'Caso real 1', objetivo: 'Prova', duracao: '60 a 90s',
   texto_tela: 'ELE CHEGOU COM UMA IDEIA. A CONTA MOSTROU OUTRA.',
   gancho: 'Ele chegou com uma ideia. A conta mostrou outra.',
@@ -158,7 +158,7 @@ window.METODO.reels.push(
   deps: ['C1']
 },
 {
-  id: 'M16', data: '2026-11-15', hora: '10h', fase: 2, classe: 'reserva', formato: 7, lote: 'L2', versao: '1.0',
+  id: 'M16', data: '2027-02-21', hora: '10h', fase: 2, classe: 'reserva', formato: 7, lote: 'L2', versao: '1.0',
   tema: 'Consórcio não é só pra quem não tem dinheiro', objetivo: 'Reposicionar o produto para o público de renda alta', duracao: '45 a 60s',
   texto_tela: 'MITO: CONSÓRCIO É PRA QUEM NÃO TEM DINHEIRO',
   gancho: 'Mito: consórcio é pra quem não tem dinheiro.',
@@ -188,11 +188,11 @@ window.METODO.reels.push(
   deps: ['E1']
 },
 {
-  id: 'M17', data: '2026-11-16', hora: '12h15', fase: 2, classe: 'prioritario', formato: 10, lote: 'L3', versao: '1.0',
+  id: 'M17', data: '2027-02-24', hora: '12h15', fase: 2, classe: 'prioritario', formato: 10, lote: 'L3', versao: '1.0',
   tema: 'Véspera da apresentação', objetivo: 'Inscrição', duracao: '35 a 45s',
   texto_tela: 'AMANHÃ, 19H30',
   gancho: 'Amanhã eu vou mostrar os casos em que eu não recomendo consórcio.',
-  gancho_alt: 'Amanhã, 19h30: a conta inteira, inclusive a parte que ninguém mostra.',
+  gancho_alt: 'Amanhã, 20h: a conta inteira, inclusive a parte que ninguém mostra.',
   cenario: 'Escritório, sentado, com o quadro branco ao fundo.',
   camera: 'Tripé, plano médio.',
   direcao: 'Convite direto, mas com conteúdo. Único convite seco da fase 2.',
@@ -213,17 +213,17 @@ window.METODO.reels.push(
     'O que não vai ouvir: promessa de rendimento ou de data. Link no perfil.'
   ],
   edicao: 'Data e hora fixas na tela. Três itens numerados. Selo “ao vivo”.',
-  legenda: 'Amanhã, 17/11, às 19h30: os critérios, a conta inteira e o acompanhamento. Sem promessa de rendimento. Link no perfil.',
+  legenda: 'Amanhã, 25/02, às 20h: os critérios, a conta inteira e o acompanhamento. Sem promessa de rendimento. Link no perfil.',
   cta: 'O link pra se inscrever tá no perfil.',
   anuncio: 'Alto. Último dia de captação.',
   deps: ['D1', 'P1']
 },
 {
-  id: 'M18', data: '2026-11-17', hora: '9h', fase: 3, classe: 'reserva', formato: 5, lote: 'L3', versao: '1.0',
+  id: 'M18', data: '2027-02-25', hora: '9h', fase: 3, classe: 'reserva', formato: 5, lote: 'L3', versao: '1.0',
   tema: 'Dia da apresentação', objetivo: 'Presença na live', duracao: '20 a 30s',
   texto_tela: 'HOJE, 19H30',
   gancho: 'Faltam algumas horas. Olha o que eu tô preparando.',
-  gancho_alt: 'Hoje, 19h30.',
+  gancho_alt: 'Hoje, 20h.',
   cenario: 'Escritório, em frente ao quadro com a conta da apresentação.',
   camera: 'Câmera na mão, bastidor real.',
   direcao: 'Bastidor verdadeiro do dia. Stories e WhatsApp fazem esse papel se o Reel não for publicado.',
@@ -235,13 +235,13 @@ window.METODO.reels.push(
   ],
   guia: ['Faltam algumas horas.', 'Mostrar o quadro.', 'Conta inteira hoje à noite.', 'Sem promessa de rendimento.', 'Link no perfil.'],
   edicao: 'Curto, sem música alta. Hora fixa na tela.',
-  legenda: 'Hoje, 19h30, ao vivo. Link no perfil.',
+  legenda: 'Hoje, 20h, ao vivo. Link no perfil.',
   cta: 'O link tá no perfil.',
   anuncio: 'Baixo.',
   deps: ['D1']
 },
 {
-  id: 'M19', data: '2026-11-18', hora: '12h15', fase: 3, classe: 'prioritario', formato: 2, lote: 'L4', versao: '1.0',
+  id: 'M19', data: '2027-02-26', hora: '12h15', fase: 3, classe: 'prioritario', formato: 2, lote: 'L4', versao: '1.0',
   tema: 'Corte: a conta principal da live', objetivo: 'Prova e conversão', duracao: '60 a 90s',
   texto_tela: 'A CONTA QUE MAIS SURPREENDEU ONTEM',
   gancho: 'A conta que mais surpreendeu ontem.',
@@ -262,7 +262,7 @@ window.METODO.reels.push(
   deps: ['V1', 'N1', 'D2']
 },
 {
-  id: 'M20', data: '2026-11-19', hora: '19h', fase: 3, classe: 'prioritario', formato: 10, lote: 'L4', versao: '1.0',
+  id: 'M20', data: '2027-02-27', hora: '19h', fase: 3, classe: 'prioritario', formato: 10, lote: 'L4', versao: '1.0',
   tema: 'Corte: para quem consórcio não serve', objetivo: 'Autoridade pelo “não”', duracao: '45 a 60s',
   texto_tela: 'PRA QUEM CONSÓRCIO NÃO SERVE',
   gancho: 'Pra quem consórcio não serve.',
