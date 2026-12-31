@@ -498,7 +498,7 @@ function renderHoje(){
   const atrasados = M.reels.filter(r => r.data < t && r.classe !== 'reserva' && !execOf(r.id).publicado);
   const versoes = M.reels.concat(M.ads).filter(versionMismatch);
   const nBloq = M.pendencias.filter(p => p.severidade === 'bloqueio' && pendStatus(p.id) !== 'LIBERADA').length;
-  let h = '<p class="eyebrow">Hoje · '+WEEKDAY[parseISO(t).getDay()]+' '+dateBR(t)+'</p><h2>Central AVA</h2>'+
+  let h = '<p class="eyebrow">Hoje · '+WEEKDAY[parseISO(t).getDay()]+' '+dateBR(t)+'</p><h2>Método Avaner</h2>'+
     '<p class="lede">Fase '+fase+' · '+esc(F.nome)+' ('+esc(F.periodo)+'). CTA da fase: '+esc(F.cta)+'</p>'+
     '<div class="today-hero">'+
       '<div class="hero-box"><b>'+(dLive > 0 ? dLive : dLive === 0 ? 'HOJE' : '—')+'</b><span>'+(dLive > 0 ? 'dias até a apresentação de '+dateBR(live)+', '+esc(M.campanha.live_hora) : dLive === 0 ? 'apresentação às '+esc(M.campanha.live_hora) : 'apresentação já aconteceu')+'</span></div>'+
@@ -630,24 +630,31 @@ function afetados(id){ return M.reels.concat(M.ads, M.extras).filter(i => (i.dep
 function renderPendencias(){
   const open = M.pendencias.filter(p => pendStatus(p.id) !== 'LIBERADA');
   $('#pendBadge').textContent = open.filter(p => p.severidade === 'bloqueio').length || '';
-  let h = '<p class="eyebrow">Auditoria</p><h2>Pendências e bloqueios</h2><p class="lede">Bloqueio: a peça não pode ser aprovada, gravada nem publicada. Trava publicação: pode gravar, não pode publicar. Atenção: só aviso. Para liberar, registre o que foi confirmado, por quem e quando. Só o aprovador libera.</p>'+(state.mode === 'remoto' && !state.aprovador ? '<div class="infobox">Você pode escrever registros e reabrir pendências. Liberar é com o aprovador.</div>' : '')+(canEdit().ok ? '' : '<div class="warnbox">'+esc(canEdit().motivo)+'</div>')+
+  const sevRank = {bloqueio:0, publicacao:1, atencao:2};
+  const quem = p => /michael/i.test(p.responsavel) ? 'michael' : /guilherme/i.test(p.responsavel) ? 'guilherme' : /jamille/i.test(p.responsavel) ? 'jamille' : 'outros';
+  const BUCKETS = [['michael','\uD83C\uDFAF Seus \u2014 resolver primeiro (Michael)'],['guilherme','Guilherme'],['jamille','Jamille'],['outros','Outros']];
+  const card = p => {
+    const st = state.pend[p.id] || {}; const sev = p.severidade; const lib = pendStatus(p.id) === 'LIBERADA'; const af = afetados(p.id);
+    return '<div class="pend sev-'+sev+(lib ? ' liberada' : '')+'" id="pend-'+p.id+'">'+
+      '<h4><span class="mono">'+p.id+'</span> \u00b7 '+esc(p.assunto)+' <span class="pill '+({bloqueio:'bloq', publicacao:'pub', atencao:'atn'})[sev]+'">'+SEV_LABEL[sev]+'</span> '+(lib ? '<span class="pill ok">LIBERADA</span>' : '<span class="pill">ABERTA</span>')+'</h4>'+
+      '<p><b>O que falta:</b> '+esc(p.falta)+'</p>'+
+      '<p><b>Respons\u00e1vel:</b> '+esc(p.responsavel)+'</p>'+
+      (p.alternativa ? '<p><b>Alternativa segura:</b> '+esc(p.alternativa)+'</p>' : '<p><b>Alternativa segura:</b> n\u00e3o h\u00e1. Sem isso, a pe\u00e7a n\u00e3o sai.</p>')+
+      '<p><b>Pe\u00e7as afetadas:</b> '+(af.length ? af.map(i => '<button type="button" class="pill" data-open="'+i.id+'">'+i.id+'</button>').join(' ') : 'nenhuma no momento')+'</p>'+
+      '<textarea data-pend-obs="'+p.id+'" placeholder="Registro: o que foi confirmado, por quem e quando">'+esc(st.obs || '')+'</textarea>'+
+      '<div class="row">'+(lib ? '<button type="button" class="btn small" data-pend-set="'+p.id+'" data-v="ABERTA">Reabrir</button>' : '<button type="button" class="btn small go" data-pend-set="'+p.id+'" data-v="LIBERADA">Marcar como liberada</button>')+
+      '<button type="button" class="btn small" data-pend-save="'+p.id+'">Salvar registro</button><span class="msg" data-pend-msg="'+p.id+'">'+(st.updated_at ? 'Atualizado em '+new Date(st.updated_at).toLocaleString('pt-BR')+(st.updated_by ? ' por '+esc(st.updated_by) : '') : '')+'</span></div></div>';
+  };
+  let h = '<p class="eyebrow">Auditoria</p><h2>Pend\u00eancias e bloqueios</h2><p class="lede">Em ordem de prioridade e por quem resolve \u2014 os seus primeiro. Bloqueio: trava tudo. Trava publica\u00e7\u00e3o: pode gravar, n\u00e3o publicar. Aten\u00e7\u00e3o: s\u00f3 aviso. Para liberar, registre o que foi confirmado, por quem e quando. S\u00f3 o aprovador libera.</p>'+(state.mode === 'remoto' && !state.aprovador ? '<div class="infobox">Voc\u00ea pode escrever registros e reabrir pend\u00eancias. Liberar \u00e9 com o aprovador.</div>' : '')+(canEdit().ok ? '' : '<div class="warnbox">'+esc(canEdit().motivo)+'</div>')+
     '<div class="stats">'+['bloqueio','publicacao','atencao'].map(s => '<div class="stat"><b>'+open.filter(p => p.severidade === s).length+'</b><span>'+SEV_LABEL[s]+' abertos</span></div>').join('')+'<div class="stat"><b>'+(M.pendencias.length - open.length)+'</b><span>Liberadas</span></div></div>';
-  ['bloqueio','publicacao','atencao'].forEach(sev => {
-    h += '<h3>'+SEV_LABEL[sev]+'</h3>';
-    M.pendencias.filter(p => p.severidade === sev).forEach(p => {
-      const st = state.pend[p.id] || {}; const lib = pendStatus(p.id) === 'LIBERADA';
-      const af = afetados(p.id);
-      h += '<div class="pend sev-'+sev+(lib ? ' liberada' : '')+'" id="pend-'+p.id+'">'+
-        '<h4><span class="mono">'+p.id+'</span> · '+esc(p.assunto)+' '+(lib ? '<span class="pill ok">LIBERADA</span>' : '<span class="pill '+({bloqueio:'bloq', publicacao:'pub', atencao:'atn'})[sev]+'">ABERTA</span>')+'</h4>'+
-        '<p><b>O que falta:</b> '+esc(p.falta)+'</p>'+
-        '<p><b>Responsável:</b> '+esc(p.responsavel)+'</p>'+
-        (p.alternativa ? '<p><b>Alternativa segura:</b> '+esc(p.alternativa)+'</p>' : '<p><b>Alternativa segura:</b> não há. Sem isso, a peça não sai.</p>')+
-        '<p><b>Peças afetadas:</b> '+(af.length ? af.map(i => '<button type="button" class="pill" data-open="'+i.id+'">'+i.id+'</button>').join(' ') : 'nenhuma no momento')+'</p>'+
-        '<textarea data-pend-obs="'+p.id+'" placeholder="Registro: o que foi confirmado, por quem e quando">'+esc(st.obs || '')+'</textarea>'+
-        '<div class="row">'+(lib ? '<button type="button" class="btn small" data-pend-set="'+p.id+'" data-v="ABERTA">Reabrir</button>' : '<button type="button" class="btn small go" data-pend-set="'+p.id+'" data-v="LIBERADA">Marcar como liberada</button>')+
-        '<button type="button" class="btn small" data-pend-save="'+p.id+'">Salvar registro</button><span class="msg" data-pend-msg="'+p.id+'">'+(st.updated_at ? 'Atualizado em '+new Date(st.updated_at).toLocaleString('pt-BR')+(st.updated_by ? ' por '+esc(st.updated_by) : '') : '')+'</span></div></div>';
-    });
+  BUCKETS.forEach(bk => {
+    const lista = open.filter(p => quem(p) === bk[0]).sort((a,b) => sevRank[a.severidade]-sevRank[b.severidade]);
+    if(!lista.length) return;
+    h += '<h3>'+bk[1]+' \u00b7 '+lista.length+' em aberto</h3>' + lista.map(card).join('');
   });
+  const liberadas = M.pendencias.filter(p => pendStatus(p.id) === 'LIBERADA');
+  if(liberadas.length) h += '<details class="howto"><summary>Liberadas ('+liberadas.length+')</summary>'+liberadas.map(card).join('')+'</details>';
+  if(!open.length) h += '<div class="infobox">Tudo liberado. \uD83C\uDF89</div>';
   $('#view-pendencias').innerHTML = h;
 }
 
