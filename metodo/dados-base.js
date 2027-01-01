@@ -45,6 +45,9 @@ window.METODO = {
      severidade "publicacao": a peça pode ser aprovada, gravada e editada, mas não publicada.
      severidade "atencao": a peça pode seguir, mas mostra o aviso até a confirmação. */
   pendencias: [
+    { id: 'Z1', severidade: 'atencao', assunto: 'Upgrade do Zoom para o plano Pro',
+      falta: 'Assinar o Zoom Pro antes da aula (25/02). No plano gratuito a sala corta em 40 minutos, e a aula tem uns 60 a 75. O Pro tambem libera gravacao na nuvem.',
+      responsavel: 'Michael', alternativa: 'Fazer a aula em ate 40 minutos, ou usar um plano B gratuito.' },
     { id: 'N1', severidade: 'bloqueio', assunto: 'Números oficiais do grupo para as simulações',
       falta: 'Grupo escolhido (cerca de R$ 150 mil), taxa de administração total, fundo de reserva, seguro (se houver), prazo, parcela antes e depois da contemplação, regras de lance e data da tabela.',
       responsavel: 'Michael', alternativa: 'Usar a versão conceitual do roteiro, sem números, indicada na própria peça.' },
